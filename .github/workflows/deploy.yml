@@ -1,1 +1,38 @@
 
+name: Deploy CFB27MOD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - name: Checkout game folder
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            retro bowl
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload game
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'retro bowl'
+
+      - name: Deploy
+        uses: actions/deploy-pages@v4
+
